@@ -1,9 +1,7 @@
-import dotenv from "dotenv";
-dotenv.config();
+import "./config/env";
 import express from "express";
 import cors from "cors";
 import { connectDB } from "./config/db";
-const app = express();
 import routes from "./routes";
 import { globalErrorHandler } from "./middlewares/error.middleware";
 import { AppError } from "./utils/ApiError";
@@ -12,6 +10,8 @@ import {
   loggerMiddleware,
 } from "./middlewares/logger.middleware";
 import { logger } from "./utils/logger";
+
+const app = express();
 
 // CORS configuration to allow requests from the frontend
 app.use(
