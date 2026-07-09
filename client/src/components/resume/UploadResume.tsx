@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { toast } from "sonner";
-import { resumeApi } from "../../../api/resume.api";
-import { Button } from "../Button";
+import { resumeApi } from "../../api/resume.api";
+import { Button } from "../ui/Button";
 
 export default function UploadResume({
   fetchResumes,

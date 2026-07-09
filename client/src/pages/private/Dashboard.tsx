@@ -9,12 +9,11 @@ import {
   TbLogout2,
 } from "react-icons/tb";
 import { toast } from "sonner";
-
-import UploadResume from "../../components/ui/resume/UploadResume";
 import { Button } from "../../components/ui/Button";
 import { Modal } from "../../components/ui/Modal";
 import { resumeApi } from "../../api/resume.api";
 import type { Resume } from "../../types/resume";
+import UploadResume from "../../components/resume/UploadResume";
 
 export default function Dashboard() {
   const [resumes, setResumes] = useState<Resume[]>([]);
