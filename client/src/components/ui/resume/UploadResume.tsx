@@ -3,7 +3,11 @@ import { toast } from "sonner";
 import { resumeApi } from "../../../api/resume.api";
 import { Button } from "../Button";
 
-export default function UploadResume() {
+export default function UploadResume({
+  fetchResumes,
+}: {
+  fetchResumes: () => void;
+}) {
   const [file, setFile] = useState<File | null>(null);
   const [loading, setLoading] = useState(false);
 
@@ -25,9 +29,9 @@ export default function UploadResume() {
       }
 
       const response = await resumeApi.uploadResume(formData);
-
-      toast.success(response.message);
       setFile(null);
+      fetchResumes();
+      toast.success(response.message);
     } catch (error) {
       console.log(error);
     } finally {

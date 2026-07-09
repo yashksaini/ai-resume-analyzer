@@ -25,3 +25,9 @@ export const uploadPdfToCloudinary = (
     streamifier.createReadStream(fileBuffer).pipe(uploadStream);
   });
 };
+
+export const deleteFileFromCloudinary = async (publicId: string) => {
+  return await cloudinary.uploader.destroy(publicId, {
+    resource_type: "raw",
+  });
+};

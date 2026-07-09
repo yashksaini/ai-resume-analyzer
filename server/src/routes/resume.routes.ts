@@ -1,7 +1,11 @@
 import { Router } from "express";
 import { authMiddleware } from "../middlewares/auth.middleware";
 import { upload } from "../middlewares/upload.middleware";
-import { uploadResumeController } from "../controllers/resume";
+import {
+  deleteResumeController,
+  getResumesController,
+  uploadResumeController,
+} from "../controllers/resume";
 
 const router = Router();
 
@@ -11,5 +15,8 @@ router.post(
   upload.single("resume"),
   uploadResumeController,
 );
+
+router.get("/", authMiddleware, getResumesController);
+router.delete("/:resumeId", authMiddleware, deleteResumeController);
 
 export default router;
