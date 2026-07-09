@@ -117,7 +117,7 @@ export default function Dashboard() {
         </div>
 
         {/* Upload */}
-        <div className="px-4 md:px-6 py-4 border-b border-surface-muted bg-surface-muted/20">
+        <div className="px-4 md:px-6 py-4 border-b border-surface-muted bg-white">
           <UploadResume fetchResumes={fetchResumes} />
         </div>
 

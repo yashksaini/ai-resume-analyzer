@@ -22,7 +22,6 @@ export default function ResumeViewerPage() {
   const [resume, setResume] = useState<Resume | null>(null);
 
   const [loading, setLoading] = useState(true);
-  const [pdfLoading, setPdfLoading] = useState(true);
 
   const [numPages, setNumPages] = useState(0);
   const [pageNumber, setPageNumber] = useState(1);
@@ -57,7 +56,6 @@ export default function ResumeViewerPage() {
 
   const onDocumentLoadSuccess = ({ numPages }: { numPages: number }) => {
     setNumPages(numPages);
-    setPdfLoading(false);
   };
 
   if (loading) {
@@ -176,13 +174,12 @@ export default function ResumeViewerPage() {
             onLoadSuccess={onDocumentLoadSuccess}
             className={"mx-auto"}
             loading={
-              <div className="flex flex-col items-center gap-3 py-20">
-                <div className="h-8 w-8 animate-spin rounded-full border-b border-primary" />
-                <p className="text-sm text-foreground-muted">Loading PDF...</p>
+              <div className="mt-4 text-center text-sm text-foreground-muted mx-auto min-h-100 py-16">
+                Preparing document...
               </div>
             }
             error={
-              <div className="py-20 text-center text-red-500">
+              <div className="mt-4 text-center text-sm text-red-500 mx-auto min-h-100 py-16">
                 Failed to load PDF
               </div>
             }
@@ -196,12 +193,6 @@ export default function ResumeViewerPage() {
             />
           </Document>
         </div>
-
-        {pdfLoading && (
-          <div className="mt-4 text-center text-sm text-foreground-muted">
-            Preparing document...
-          </div>
-        )}
       </div>
     </div>
   );
