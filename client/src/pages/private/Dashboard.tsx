@@ -156,7 +156,9 @@ export default function Dashboard() {
                 <div className="mt-4 flex items-center gap-2">
                   <Button
                     variant="secondary"
-                    onClick={() => window.open(resume.fileUrl, "_blank")}
+                    onClick={() => {
+                      navigate(`/app/resume/${resume.id}`);
+                    }}
                     className="flex items-center gap-2"
                   >
                     <TbEye size={18} />

@@ -1,4 +1,4 @@
-import type { ResumeResponse } from "../types/resume";
+import type { OneResumeResponse, ResumeResponse } from "../types/resume";
 import { handleApi, type ApiResponse } from "./apiHandler";
 import { axiosClient } from "./axiosClient";
 
@@ -11,6 +11,8 @@ export const resumeApi = {
         },
       }),
     ),
+  getResume: (id: string): Promise<ApiResponse<OneResumeResponse>> =>
+    handleApi(axiosClient.get(`/resume/${id}`)),
   delete: (id: string): Promise<ApiResponse<null>> =>
     handleApi(axiosClient.delete(`/resume/${id}`)),
   getResumes: (): Promise<ApiResponse<ResumeResponse>> =>

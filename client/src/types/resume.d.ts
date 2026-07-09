@@ -8,3 +8,7 @@ export type Resume = {
 export type ResumeResponse = {
   resumes: Resume[];
 };
+
+export type OneResumeResponse = {
+  resume: Resume;
+};

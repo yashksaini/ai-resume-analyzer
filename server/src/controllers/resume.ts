@@ -50,6 +50,43 @@ export const getResumesController = catchAsync(
   },
 );
 
+export const getResumeController = catchAsync(
+  async (req: Request, res: Response) => {
+    const { userId } = (req as any).user;
+    const { resumeId } = req.params;
+
+    const resumes = await ResumeModel.aggregate([
+      {
+        $match: {
+          userId: new Types.ObjectId(userId),
+          _id: new Types.ObjectId(resumeId as string),
+        },
+      },
+      {
+        $project: {
+          id: "$_id",
+          _id: 0,
+          fileName: 1,
+          fileUrl: 1,
+          createdAt: 1,
+        },
+      },
+    ]);
+
+    const resume = resumes[0];
+
+    if (!resume) {
+      throw new AppError("Resume not found", 404);
+    }
+
+    res.status(200).json({
+      success: true,
+      message: "Resume found",
+      data: { resume },
+    });
+  },
+);
+
 export const deleteResumeController = catchAsync(
   async (req: Request, res: Response) => {
     const { userId } = (req as any).user;

@@ -3,6 +3,7 @@ import { authMiddleware } from "../middlewares/auth.middleware";
 import { upload } from "../middlewares/upload.middleware";
 import {
   deleteResumeController,
+  getResumeController,
   getResumesController,
   uploadResumeController,
 } from "../controllers/resume";
@@ -18,5 +19,6 @@ router.post(
 
 router.get("/", authMiddleware, getResumesController);
 router.delete("/:resumeId", authMiddleware, deleteResumeController);
+router.get("/:resumeId", authMiddleware, getResumeController);
 
 export default router;
