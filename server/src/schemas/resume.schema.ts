@@ -6,6 +6,7 @@ const resumeSchema = new Schema<Resume>(
     userId: { type: Schema.Types.ObjectId, required: true },
     fileUrl: { type: String, required: true },
     fileName: { type: String, required: true },
+    extractedText: { type: String, required: true },
     publicId: { type: String, required: true },
   },
   {

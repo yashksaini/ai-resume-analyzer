@@ -6,6 +6,7 @@ import { PrivateLayout } from "./routes/PrivateLayout";
 import Dashboard from "./pages/private/Dashboard";
 import { Toaster } from "sonner";
 import ResumeViewerPage from "./pages/private/ResumeViewer";
+import Analytics from "./pages/private/Analysis";
 
 function App() {
   return (
@@ -26,6 +27,7 @@ function App() {
           <Route path="app">
             <Route path="dashboard" element={<Dashboard />} />
             <Route path="resume/:id" element={<ResumeViewerPage />} />
+            <Route path="analysis/:id" element={<Analytics />} />
 
             {/* default private route */}
             <Route index element={<Navigate to="dashboard" replace />} />

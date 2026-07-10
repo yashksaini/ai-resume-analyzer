@@ -164,6 +164,16 @@ export default function Dashboard() {
                     <TbEye size={18} />
                     View
                   </Button>
+                  <Button
+                    variant="secondary"
+                    onClick={() => {
+                      navigate(`/app/analysis/${resume.id}`);
+                    }}
+                    className="flex items-center gap-2"
+                  >
+                    <TbEye size={18} />
+                    View Analaysis
+                  </Button>
 
                   <Button
                     variant="danger"

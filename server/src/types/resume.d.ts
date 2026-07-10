@@ -7,6 +7,7 @@ export type Resume = {
   fileUrl: string;
   fileName: string;
   publicId: string;
+  extractedText: string;
 
   createdAt: Date;
   updatedAt: Date;
