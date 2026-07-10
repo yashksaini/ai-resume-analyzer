@@ -19,9 +19,6 @@ import { resumeApi } from "../../api/resume.api";
 import type { ResumeAnalysis } from "../../types/resume";
 import { Button } from "../../components/ui/Button";
 
-// Steps shown while the resume is being analyzed. Timings are staggered
-// across ~20s (the typical time the analysis takes) so the user always
-// sees forward progress instead of a single spinner.
 const LOADING_STEPS = [
   { label: "Reading resume", icon: TbFileOff, duration: 2500 },
   { label: "Analyzing skills", icon: TbCode, duration: 5000 },
@@ -164,6 +161,7 @@ export default function Analysis() {
           throw new Error("Resume id is missing");
         }
 
+        console.log("CALLED API");
         const res = await resumeApi.getResumeAnalysis(id);
 
         if (!res.success || !res.data) {
